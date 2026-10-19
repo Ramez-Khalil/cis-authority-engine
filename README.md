@@ -1,176 +1,36 @@
-# CIS Authority Engine
+# CIS Authority Engine — LinkedIn Content Workflow Prototype
 
-> An AI-powered content system that positions Computer Information Systems (CIS) as the strategic backbone of modern enterprise operations — through daily LinkedIn posts, Canva infographics, and a professional fact-verified knowledge base.
+A **repository of prompts, editorial guidelines, scripts, and a GitHub Actions scaffold** for researching business-technology and cybersecurity news, preparing LinkedIn drafts, and reviewing them before publication.
 
----
+**Status:** Workflow prototype / documentation. **No unattended daily collection, automatic post generation, LinkedIn publishing, or measured audience-growth outcomes are verified here.** This is a content-workflow experiment, not an enterprise application or a production news system.
 
-## Mission
+## What is actually included
 
-The CIS Authority Engine transforms cybersecurity and business technology news into high-engagement LinkedIn content that positions CIS professionals as essential organizational risk managers — not just technologists.
+| Component | Current repository evidence | Status |
+| --- | --- | --- |
+| News collection | [Python NewsAPI collection script](scripts/collect_news.py); requires `NEWS_API_KEY` and Python dependencies. | Source present; runtime results not validated in this README. |
+| GitHub Actions | [Daily News Collection workflow](.github/workflows/daily-news.yml) with `workflow_dispatch`. | **Manual trigger only.** The scheduled trigger is commented out. |
+| Draft preparation | [Draft-file helper](scripts/generate_daily_post.py) and [editorial prompts](prompts/). | Scripts/prompts present; post content requires human work and review. |
+| Editorial guidance | [Skill and brand resources](skills/cis-growth-engine/) and [workflow description](workflows/daily_content_pipeline.md). | Guidance/template material, not evidence of verified news or engagement. |
+| Visuals and analytics | [Canva design rules](skills/cis-growth-engine/canva_design_rules.md), [analytics templates](analytics/). | Templates only; no independently validated visual campaign or performance measurement is claimed. |
 
-**CIS is positioned as:** Organizational risk management, cybersecurity awareness and operations, enterprise systems management, business technology leadership, IT infrastructure operations, and data-driven decision support.
+## Intended workflow
 
-**Content targets:** CIS students and recent graduates, recruiters and hiring managers, business executives and IT leaders, and working IT professionals.
+1. **Collect candidates** with the script only after configuring NewsAPI access; use the existing manual Actions trigger or execute it locally.
+2. **Verify news independently.** Raw headlines are research leads, not verified facts, and require source/date/context checks.
+3. **Draft using the provided prompts.** Do not confuse generated text with published posts.
+4. **Edit and approve manually.** Review relevance, attribution, tone, audience value, and privacy.
+5. **Publish manually, if approved.** The repository does **not** automatically post to LinkedIn.
+6. **Measure results only with actual platform analytics.** No growth or reach statistics are asserted in this repository.
 
-**Tone:** Professional. Sharp. Executive-level. Slightly provocative. Always credible.
+## Configuration and limitations
 
----
+The news collector uses **NewsAPI**, not a preconfigured live RSS service. The GitHub Actions schedule remains disabled in [the workflow file](.github/workflows/daily-news.yml); having a workflow file does not prove successful scheduled runs. The script needs a valid `NEWS_API_KEY` and access to its dependency and provider endpoints. Setup directions and runtime behavior should be confirmed before relying on the collector.
 
-## Repository Structure
+This public repository does not publish credentials, secrets, platform tokens, private analytics, or customer information. Content decisions are separate from the technical HomeLab portfolio. The [HomeLab case studies](https://github.com/Ramez-Khalil/enterprise-it-cybersecurity-homelab) remain the stronger source for demonstrated hands-on infrastructure work.
 
-```
-cis-authority-engine/
-|
-+-- skills/cis-growth-engine/        # Core identity and strategy system
-|   +-- SKILL.md                     # System definition and mission
-|   +-- brand_voice.md               # Voice, tone, and language rules
-|   +-- post_frameworks.md           # 6 LinkedIn post frameworks
-|   +-- controversy_rules.md         # Controversy guidelines (3 levels)
-|   +-- cis_roles.md                 # CIS career roles and organizational value
-|   +-- linkedin_strategy.md         # Deep LinkedIn engagement strategy
-|   +-- canva_design_rules.md        # Visual design system (dark navy/cyan)
-|   +-- facts_bank.md                # Verified fact database by domain
-|   +-- top_hooks.md                 # Hook pattern library (7 categories)
-|
-+-- prompts/                         # Reusable AI prompt system
-|   +-- daily_post_generation.md     # Master prompt for daily post creation
-|   +-- news_analysis.md             # News verification and analysis prompt
-|   +-- canva_generation.md          # Canva infographic instruction prompt
-|
-+-- news/
-|   +-- raw/                         # Unprocessed news headlines (auto-collected)
-|   +-- processed/                   # Analyzed and verified news (ready for use)
-|
-+-- posts/
-|   +-- drafts/                      # Generated posts pending review
-|   +-- posted/                      # Published posts with engagement data
-|   +-- top_performing/              # Top 20% posts for pattern analysis
-|
-+-- analytics/
-|   +-- engagement_tracking.md       # Weekly/monthly engagement data
-|   +-- top_performing_patterns.md   # Pattern analysis and strategy evolution
-|
-+-- workflows/
-|   +-- daily_content_pipeline.md    # Complete 8-phase daily workflow
-|
-+-- .github/workflows/
-|   +-- daily-news.yml               # GitHub Actions news collection automation
-|
-+-- scripts/
-|   +-- collect_news.py              # News collection script (requires API key)
-|   +-- generate_daily_post.py       # Draft file structure creator
-|
-+-- README.md                        # This file
-```
+## Author and professional scope
 
----
+Ramez Khalil · Computer Information Systems, Cal Poly Pomona (expected December 2026). Academic and self-directed work; no official CCNA or AWS certification is claimed.
 
-## Daily Workflow Overview
-
-```
-Morning News (CISA, Dark Reading, Reuters, CIO)
-        |
-  collect_news.py (automated) --> /news/raw/
-        |
-  news_analysis.md prompt (manual AI analysis) --> /news/processed/
-        |
-  daily_post_generation.md prompt (manual AI generation)
-        |
-  Output: LinkedIn post + Canva instructions
-        |
-  Human review (checklist in draft file)
-        |
-  Canva production (manual, 30 min)
-        |
-  LinkedIn publish (manual, 7-9 AM optimal)
-        |
-  Engagement tracking (analytics/engagement_tracking.md)
-```
-
-See `workflows/daily_content_pipeline.md` for the full 8-phase process.
-
----
-
-## Quick Start
-
-**Step 1: Generate a Draft File**
-
-```bash
-python scripts/generate_daily_post.py your-topic-slug
-```
-
-**Step 2: Collect News (Requires API Key)**
-
-```bash
-export NEWS_API_KEY=your_key_here
-python scripts/collect_news.py
-```
-
-**Step 3: Analyze News (Manual)**
-Open `prompts/news_analysis.md` and run through your AI assistant. Save to `/news/processed/`.
-
-**Step 4: Generate Post (Manual)**
-Open `prompts/daily_post_generation.md` and run with the processed news item. Paste output into your draft file.
-
-**Step 5: Review and Publish**
-Complete the review checklist. Build Canva infographic. Publish manually to LinkedIn.
-
----
-
-## CIS Career Roles Covered
-
-| Role | Primary Organizational Function |
-|------|----------------------------------|
-| Systems Analyst | Bridge between business needs and technology solutions |
-| IT Project Manager | Technology investment delivery and risk management |
-| Database Administrator | Data infrastructure and integrity stewardship |
-| Cybersecurity Analyst | Threat detection, incident response, risk reduction |
-| Network Administrator | Infrastructure reliability and network security |
-| Business Intelligence Analyst | Data-to-decision transformation |
-
----
-
-## Canva Design System
-
-| Element | Value |
-|---------|-------|
-| Background | Dark Navy #0A1628 |
-| Primary Accent | Cyan #00D4FF |
-| Container | Steel Blue #1E3A5F |
-| Body Text | Light Gray #A8B8CC |
-| Font | Inter or Montserrat |
-| Canvas Size | 1080 x 1080 px |
-
----
-
-## Ethical Commitments
-
-This system will **never:** attribute specific attacks to named organizations without verified public reporting, claim CIS professionals can prevent all cyberattacks, use fabricated or extrapolated statistics, or create fear without organizational context.
-
-This system will **always:** distinguish between verified facts and reported facts, connect technology to measurable business consequences, and maintain consistent professional credibility over viral reach.
-
----
-
-## Automation Status
-
-| Component | Status |
-|-----------|--------|
-| News collection | Automated (requires NEWS_API_KEY secret) |
-| News analysis | Manual (AI-assisted via prompt) |
-| Post generation | Manual (AI-assisted via prompt) |
-| Canva production | Manual (instruction-guided) |
-| LinkedIn publishing | Manual (human decision required) |
-| Engagement tracking | Manual (LinkedIn Analytics data entry) |
-
-Automated LinkedIn publishing is **intentionally excluded**. Content quality and professional credibility require human editorial judgment at every generation and publishing step.
-
----
-
-## Maintenance Schedule
-
-| Frequency | Task |
-|-----------|------|
-| Daily | News collection and post generation |
-| Weekly | Engagement tracking update, pattern review |
-| Monthly | Facts bank update, top performing patterns analysis |
-| Quarterly | Skill definition review, strategy refinement |
+[GitHub profile](https://github.com/Ramez-Khalil) · [LinkedIn](https://www.linkedin.com/in/ramez-khalil/)
